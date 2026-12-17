@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirDeck — Hand-Gesture Slide & Whiteboard Controller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <strong>AirDeck</strong>
+      <span id="statusText" class="status">Mouse Mode (Camera Off)</span>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn">← Prev</button>
+      <span id="slideCounter">1 / 4</span>
+      <button id="nextBtn">Next →</button>
+      <button id="clearBtn">Clear Ink</button>
+      <button id="camBtn" class="primary">Enable Camera</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <section class="stage" id="stage">
+      <article class="slide" id="slideContent"></article>
+      <canvas id="drawCanvas"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+
+      <div class="pip" id="pipBox">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="handCanvas"></canvas>
+        <span class="gesture-badge" id="gestureBadge">IDLE</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="legend">
+    <span><strong>Index Up:</strong> Laser Pointer</span>
+    <span><strong>Pinch (Thumb + Index):</strong> Draw</span>
+    <span><strong>Open Palm Swipe Left/Right:</strong> Next / Prev Slide</span>
+    <span><strong>Mouse / Arrow Keys:</strong> Always Active</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
