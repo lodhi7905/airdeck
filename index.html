@@ -15,10 +15,10 @@
     </div>
 
     <div class="controls">
-      <button id="prevBtn">← Prev</button>
+      <button id="prevBtn" title="Previous Slide (←)">← Prev</button>
       <span id="slideCounter">1 / 4</span>
-      <button id="nextBtn">Next →</button>
-      <button id="clearBtn">Clear Ink</button>
+      <button id="nextBtn" title="Next Slide (→)">Next →</button>
+      <button id="exportBtn" title="Export annotated slide as PNG">Export PNG</button>
       <button id="camBtn" class="primary">Enable Camera</button>
     </div>
   </header>
@@ -29,6 +29,32 @@
       <canvas id="drawCanvas"></canvas>
       <canvas id="overlayCanvas"></canvas>
 
+      <!-- Floating Whiteboard Toolbar -->
+      <div class="toolbar" id="toolbar">
+        <div class="swatch-group" id="colorGroup" aria-label="Brush Colors">
+          <button class="swatch active" data-color="#38bdf8" style="--c:#38bdf8" title="Cyan (1)"></button>
+          <button class="swatch" data-color="#f43f5e" style="--c:#f43f5e" title="Rose (2)"></button>
+          <button class="swatch" data-color="#facc15" style="--c:#facc15" title="Yellow (3)"></button>
+          <button class="swatch" data-color="#22c55e" style="--c:#22c55e" title="Green (4)"></button>
+          <button class="swatch" data-color="#f8fafc" style="--c:#f8fafc" title="White (5)"></button>
+        </div>
+
+        <span class="divider"></span>
+
+        <div class="size-group" id="sizeGroup" aria-label="Brush Size">
+          <button class="tool-btn" data-size="2.5" title="Thin">S</button>
+          <button class="tool-btn active" data-size="5" title="Medium">M</button>
+          <button class="tool-btn" data-size="9" title="Thick">L</button>
+        </div>
+
+        <span class="divider"></span>
+
+        <button class="tool-btn" id="eraserBtn" title="Eraser (E)">Eraser</button>
+        <button class="tool-btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled>Undo</button>
+        <button class="tool-btn" id="redoBtn" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        <button class="tool-btn danger" id="clearBtn" title="Clear Slide Ink (C)" disabled>Clear</button>
+      </div>
+
       <div class="pip" id="pipBox">
         <video id="webcam" autoplay playsinline muted></video>
         <canvas id="handCanvas"></canvas>
@@ -38,10 +64,10 @@
   </main>
 
   <footer class="legend">
-    <span><strong>Index Up:</strong> Laser Pointer</span>
-    <span><strong>Pinch (Thumb + Index):</strong> Draw</span>
-    <span><strong>Open Palm Swipe Left/Right:</strong> Next / Prev Slide</span>
-    <span><strong>Mouse / Arrow Keys:</strong> Always Active</span>
+    <span><strong>Index Up:</strong> Laser</span>
+    <span><strong>Pinch:</strong> Draw / Erase</span>
+    <span><strong>Open Palm Swipe:</strong> Next / Prev</span>
+    <span><strong>Keys:</strong> 1–5 Color · E Eraser · Ctrl+Z Undo · C Clear</span>
   </footer>
 
   <script type="module" src="app.js"></script>
