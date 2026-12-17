@@ -15,17 +15,46 @@
     </div>
 
     <div class="controls">
+      <input
+        type="file"
+        id="deckInput"
+        accept="application/pdf,image/png,image/jpeg,image/webp"
+        multiple
+        hidden
+      />
+      <button id="uploadBtn" title="Load a PDF or multiple slide images">Upload Deck</button>
+      <button id="resetDeckBtn" hidden title="Return to built-in demo slides">Demo Deck</button>
+
+      <span class="top-divider"></span>
+
       <button id="prevBtn" title="Previous Slide (←)">← Prev</button>
       <span id="slideCounter">1 / 4</span>
       <button id="nextBtn" title="Next Slide (→)">Next →</button>
+
+      <span class="top-divider"></span>
+
       <button id="exportBtn" title="Export annotated slide as PNG">Export PNG</button>
+      <button id="calibrateBtn" title="Tune tracking thresholds">Calibrate</button>
       <button id="camBtn" class="primary">Enable Camera</button>
     </div>
   </header>
 
   <main class="stage-wrap">
     <section class="stage" id="stage">
+      <!-- Slide Layers (Text Demo OR Uploaded Image / PDF Canvas) -->
       <article class="slide" id="slideContent"></article>
+      <div class="slide-media" id="slideMedia" hidden>
+        <img id="slideImage" alt="Uploaded slide" hidden />
+        <canvas id="pdfCanvas" hidden></canvas>
+      </div>
+
+      <!-- Loading & Drag-Drop Feedback -->
+      <div class="stage-overlay-msg" id="deckLoading" hidden>Rendering slide...</div>
+      <div class="drop-banner" id="dropBanner" hidden>
+        Drop a PDF or slide images here (100% local in your browser)
+      </div>
+
+      <!-- Ink & Cursor Layers -->
       <canvas id="drawCanvas"></canvas>
       <canvas id="overlayCanvas"></canvas>
 
@@ -55,6 +84,61 @@
         <button class="tool-btn danger" id="clearBtn" title="Clear Slide Ink (C)" disabled>Clear</button>
       </div>
 
+      <!-- Collapsible Tracking Calibration Panel -->
+      <aside class="calibration-panel" id="calibrationPanel" hidden>
+        <div class="cal-header">
+          <strong>Tracking Calibration</strong>
+          <button class="icon-close" id="closeCalBtn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="meter-block">
+          <div class="cal-row">
+            <span>Live Pinch Ratio</span>
+            <code id="livePinchVal">--</code>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="pinchMeterFill"></div>
+            <div class="meter-marker" id="pinchMeterMarker"></div>
+          </div>
+          <small class="cal-hint">Pinch fingers &amp; set threshold slightly above the green reading.</small>
+        </div>
+
+        <label class="cal-control">
+          <div class="cal-row">
+            <span>Pinch Threshold</span>
+            <code id="pinchVal">0.40</code>
+          </div>
+          <input type="range" id="pinchSlider" min="0.24" max="0.58" step="0.01" value="0.40" />
+        </label>
+
+        <label class="cal-control">
+          <div class="cal-row">
+            <span>Cursor Stability (Smoothing)</span>
+            <code id="smoothVal">60%</code>
+          </div>
+          <input type="range" id="smoothSlider" min="0" max="100" step="5" value="60" />
+        </label>
+
+        <label class="cal-control">
+          <div class="cal-row">
+            <span>Active Camera Margin</span>
+            <code id="marginVal">16%</code>
+          </div>
+          <input type="range" id="marginSlider" min="5" max="28" step="1" value="16" />
+        </label>
+
+        <label class="cal-control">
+          <div class="cal-row">
+            <span>Swipe Sensitivity (Distance)</span>
+            <code id="swipeVal">20%</code>
+          </div>
+          <input type="range" id="swipeSlider" min="12" max="32" step="1" value="20" />
+        </label>
+
+        <button class="tool-btn full-width" id="resetCalBtn">Reset Calibration Defaults</button>
+      </aside>
+
+      <!-- Webcam Picture-in-Picture -->
       <div class="pip" id="pipBox">
         <video id="webcam" autoplay playsinline muted></video>
         <canvas id="handCanvas"></canvas>
@@ -67,6 +151,7 @@
     <span><strong>Index Up:</strong> Laser</span>
     <span><strong>Pinch:</strong> Draw / Erase</span>
     <span><strong>Open Palm Swipe:</strong> Next / Prev</span>
+    <span><strong>Deck:</strong> Upload or Drop PDF / Images</span>
     <span><strong>Keys:</strong> 1–5 Color · E Eraser · Ctrl+Z Undo · C Clear</span>
   </footer>
 
